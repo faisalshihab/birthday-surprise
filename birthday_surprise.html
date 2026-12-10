@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Surprise 🎂</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;overflow-x:hidden;background:radial-gradient(circle at 20% 15%,#53318a 0,transparent 35%),radial-gradient(circle at 85% 80%,#a12d75 0,transparent 32%),linear-gradient(135deg,#10152f,#241442 55%,#401746);display:grid;place-items:center;padding:24px}
+.card{width:min(720px,100%);text-align:center;padding:clamp(28px,6vw,58px) 24px;border:1px solid #ffffff35;border-radius:30px;background:#ffffff12;backdrop-filter:blur(12px);box-shadow:0 25px 80px #0005;position:relative;z-index:2}
+.tag{display:inline-block;padding:8px 16px;border:1px solid #ffffff45;border-radius:99px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffd8ef}
+h1{font-size:clamp(42px,9vw,76px);line-height:1.04;margin:22px 0 14px;background:linear-gradient(90deg,#fff,#ffd1ed,#ffe99b);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 8px 35px #ff8bc455}
+.subtitle{font-size:clamp(17px,3vw,21px);color:#f9eafa;margin:0 auto 25px;max-width:540px;line-height:1.7}
+.cake{font-size:86px;filter:drop-shadow(0 12px 18px #0005);animation:bob 2.3s ease-in-out infinite}
+.message{max-width:560px;margin:24px auto;padding:22px;border-radius:20px;background:#ffffff13;border:1px solid #ffffff25;color:#fff5fc;line-height:1.9;font-size:17px}
+button{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(90deg,#ff76b7,#ffb86b);color:#35142d;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 30px #ff76b755;transition:.2s}
+button:hover{transform:translateY(-3px) scale(1.02)}
+.small{font-size:13px;color:#e9cde7;margin-top:22px}
+.balloon{position:fixed;bottom:-140px;font-size:48px;animation:floatUp linear infinite;opacity:.8;z-index:1}
+.b1{left:7%;animation-duration:13s}.b2{left:24%;animation-duration:17s;animation-delay:3s}.b3{right:12%;animation-duration:15s;animation-delay:1s}.b4{right:29%;animation-duration:19s;animation-delay:5s}
+.spark{position:fixed;inset:0;pointer-events:none;z-index:3}
+@keyframes floatUp{to{transform:translateY(-125vh) rotate(18deg)}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+@media(max-width:480px){.message{font-size:15px}.cake{font-size:70px}}
+</style>
+</head>
+<body>
+<div class="balloon b1">🎈</div><div class="balloon b2">💖</div><div class="balloon b3">🎈</div><div class="balloon b4">✨</div>
+<canvas class="spark" id="confetti"></canvas>
+<main class="card">
+  <div class="tag">A little surprise for you</div>
+  <div class="cake">🎂</div>
+  <h1>Happy Birthday<br>To You! 🎉</h1>
+  <p class="subtitle">আজকের দিনটা তোমার মতোই সুন্দর, আনন্দে ভরা আর অসাধারণ হোক! 💗</p>
+  <section class="message">
+    Dear Friend,<br>
+    জীবনের প্রতিটি নতুন দিন তোমার জন্য নিয়ে আসুক নতুন স্বপ্ন, নতুন সুযোগ আর অফুরন্ত হাসি। সবসময় এমনই হাসিখুশি থেকো, নিজের মতো করে সুন্দর থেকো। তোমার সব ভালো ইচ্ছেগুলো একে একে পূরণ হোক।<br><br>
+    ** অনেক অনেক ভালোবাসা ও শুভকামনা! ** 🥳
+  </section>
+  <button onclick="surprise()">Tap for a little more magic ✨</button>
+  <p class="small">Made with ❤️ just to make your day brighter.</p>
+</main>
+<script>
+const c=document.getElementById('confetti'),ctx=c.getContext('2d');let pieces=[];
+function resize(){c.width=innerWidth;c.height=innerHeight}addEventListener('resize',resize);resize();
+function burst(){for(let i=0;i<150;i++)pieces.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*10,vy:(Math.random()-.8)*11,s:3+Math.random()*5,a:1,h:Math.random()*360})}
+function draw(){ctx.clearRect(0,0,c.width,c.height);pieces=pieces.filter(p=>p.a>0);for(const p of pieces){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.a-=.008;ctx.fillStyle=`hsla(${p.h},95%,70%,${p.a})`;ctx.fillRect(p.x,p.y,p.s,p.s*1.5)}requestAnimationFrame(draw)}draw();
+function surprise(){burst();setTimeout(burst,250);alert('তোমার হাসিটাই হোক আজকের সবচেয়ে সুন্দর উপহার! Happy Birthday! 🎂❤️')}
+burst();
+</script>
+</body>
+</html>
